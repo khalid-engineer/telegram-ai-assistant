@@ -1,0 +1,135 @@
+{
+  "name": "Project 2 - AI Telegram Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "46f04899-de7a-4e57-86ab-06cd7cc9111f",
+      "name": "Telegram Trigger",
+      "webhookId": "08646fc6-0bca-4433-907f-15ee845b82d3",
+      "credentials": {
+        "telegramApi": {
+          "id": "8thaU5GOhxMkyKAc",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a helpful Telegram AI assistant.\n\nReply naturally, politely, and concisely.\n\nUser message:\n{{ $json.message.text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "865e141b-8937-4d9d-aede-1beecd26ea38",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "d9b825be-92f8-4883-b181-29a537b29574",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "WVmdznCKd3NzzbQN",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "8835605570",
+        "text": "={{ $('AI Agent').item.json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "2a429d77-8a89-46b9-8c8b-f4c1d13ae7e4",
+      "name": "Send a text message",
+      "webhookId": "5a36e27d-fcea-445e-9778-b0a028bd3307",
+      "credentials": {
+        "telegramApi": {
+          "id": "8thaU5GOhxMkyKAc",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9319db57-699c-445f-b316-8fb5c82eebc6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "77fe6c3379a4074d3444ed6568a188bf253fddbedcf3d271cee6d4dfcda67c8f"
+  },
+  "nodeGroups": [],
+  "id": "njrhu3fRizEwvSZn",
+  "tags": []
+}
